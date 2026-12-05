@@ -1,4 +1,4 @@
-name: Sync herdrc release
+name: Sync Homebrew releases
 
 on:
   schedule:
@@ -16,17 +16,21 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
-      - name: Pin the latest published binary
+      - name: Sync herdrc formula
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/sync_herdrc.py
-      - name: Commit formula update
+      - name: Sync Alerto cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_alerto.py
+      - name: Commit package updates
         run: |
-          if git diff --quiet -- Formula/herdrc.rb; then
+          if git diff --quiet -- Formula/herdrc.rb Casks/alerto.rb; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Formula/herdrc.rb
-          git commit -m "chore: update herdrc"
+          git add Formula/herdrc.rb Casks/alerto.rb
+          git commit -m "chore: sync homebrew releases"
           git push
