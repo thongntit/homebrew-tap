@@ -1,0 +1,32 @@
+name: Sync herdrc release
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-herdrc
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - name: Pin the latest published binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_herdrc.py
+      - name: Commit formula update
+        run: |
+          if git diff --quiet -- Formula/herdrc.rb; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/herdrc.rb
+          git commit -m "chore: update herdrc"
+          git push
