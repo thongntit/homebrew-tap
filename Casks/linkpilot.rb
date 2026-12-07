@@ -1,6 +1,6 @@
 cask "linkpilot" do
-  version "0.1.0,374ca94bf0cf"
-  sha256 "d8a74aeafd7425ae6c293f68f8a238bdf79572c8743fee0670d0bf6d1cbd1904"
+  version "0.1.0,7cefe610c04d"
+  sha256 "a5b6213b13d3734240f33b3a76463ee61f1399242b2d45da810a90550cdacd4c"
 
   url "https://github.com/thongntit/linkpilot/releases/download/linkpilot-#{version.csv.second}/LinkPilot-macos-arm64.zip"
   name "LinkPilot"
