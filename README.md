@@ -2,18 +2,28 @@
 
 The tap checks GitHub Releases every six hours for package updates.
 
-## herdrc
+## hc-tui
 
-Install the Apple Silicon release of [herdrc](https://github.com/thongntit/herdr-core-tui).
+Install the Apple Silicon release of [hc-tui](https://github.com/thongntit/herdr-core-tui).
 
 ```sh
-brew install thongntit/tap/herdrc
+brew install thongntit/tap/hc-tui
 ```
 
-Run `herdrc` with the Core that Herdr Desktop already runs or a separately installed `hc`.
+The formula also provides `herdrc` as a compatibility command. Run either command with the Core that Herdr Desktop already runs or a separately installed `hc`.
+
+If Homebrew asks you to trust the renamed formula, run `brew trust --formula thongntit/tap/hc-tui`.
 
 ```sh
-brew upgrade thongntit/tap/herdrc
+brew upgrade thongntit/tap/hc-tui
+```
+
+For an existing `herdrc` install, migrate to the renamed formula and upgrade.
+
+```sh
+brew update
+brew migrate thongntit/tap/herdrc
+brew upgrade thongntit/tap/hc-tui
 ```
 
 ## Alerto
