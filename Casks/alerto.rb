@@ -1,6 +1,6 @@
 cask "alerto" do
-  version "2.5.0"
-  sha256 "b08f7deeb39bbe5fcff3bdf1fcb2bfa82f17f60fbbcf50e4356608139e177304"
+  version "2.5.1"
+  sha256 "03ba2838f62f3ef6c248f1586ea8bb3f144d3eb72843779936bb18f85b8d5f4d"
 
   url "https://github.com/thongntit/alerto/releases/download/v#{version}/Alerto-#{version}.dmg"
   name "Alerto"
