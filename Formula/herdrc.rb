@@ -1,11 +1,11 @@
 class Herdrc < Formula
   desc "Terminal interface for Herdr Core and Classic"
   homepage "https://github.com/thongntit/herdr-core-tui"
-  url "https://github.com/thongntit/herdr-core-tui/releases/download/herdrc-d58a69709240/herdrc-macos-arm64.tar.gz"
+  url "https://github.com/thongntit/herdr-core-tui/releases/download/herdrc-5285f40fbeaa/herdrc-macos-arm64.tar.gz"
   version "0.9.5"
-  sha256 "7aec90fb1f0147a46fcac9825087d7c155fa998817b234c26905efa0a8ba2a59"
+  sha256 "e90b1812df8aa6bf75db4894a59a1bf2f638a37b2512a2155a6b64fa14e766ad"
   license "Apache-2.0"
-  revision 3
+  revision 4
 
   depends_on arch: :arm64
   depends_on :macos
