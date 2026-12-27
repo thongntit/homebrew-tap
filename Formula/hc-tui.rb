@@ -1,9 +1,9 @@
 class HcTui < Formula
   desc "Terminal interface for Herdr Core"
   homepage "https://github.com/thongntit/herdr-core-tui"
-  url "https://github.com/thongntit/herdr-core-tui/releases/download/hc-tui-d465afe1fd6e/hc-tui-macos-arm64.tar.gz"
-  version "0.9.9"
-  sha256 "da3593f392ae381a9c8c97730fde20551c6e26625423c5ad439ea5fb45bb82a6"
+  url "https://github.com/thongntit/herdr-core-tui/releases/download/hc-tui-5c30ce6602c1/hc-tui-macos-arm64.tar.gz"
+  version "0.9.10"
+  sha256 "e88d3d870d121fd98f0ddf357675ed2dae0916df6a5c975583ea91adbf88ab60"
   license "Apache-2.0"
 
   depends_on arch: :arm64
